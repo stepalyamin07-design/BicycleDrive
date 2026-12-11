@@ -1,0 +1,59 @@
+@startuml
+hide circle
+skinparam linetype ortho
+entity Users {
+ * UserId : int <<PK>>
+ --
+ Login : nvarchar(100)
+ PasswordHash : nvarchar(255)
+ Role : nvarchar(30)
+ FullName : nvarchar(200)
+}
+entity Categories { * CategoryId : int <<PK>>; Name : nvarchar(100) }
+entity Manufacturers { * ManufacturerId : int <<PK>>; Name : nvarchar(150) }
+entity Suppliers { * SupplierId : int <<PK>>; Name : nvarchar(150) }
+entity Units { * UnitId : int <<PK>>; Name : nvarchar(30) }
+entity Products {
+ * ProductId : int <<PK>>
+ --
+ Article : nvarchar(50)
+ Name : nvarchar(200)
+ Description : nvarchar(max)
+ Price : decimal(12,2)
+ StockQuantity : int
+ DiscountPercent : decimal(5,2)
+ CategoryId : int <<FK>>
+ ManufacturerId : int <<FK>>
+ SupplierId : int <<FK>>
+ UnitId : int <<FK>>
+}
+entity PickupPoints { * PickupPointId : int <<PK>>; Address : nvarchar(300) }
+entity OrderStatuses { * OrderStatusId : int <<PK>>; Name : nvarchar(60) }
+entity Orders {
+ * CustomerOrderId : int <<PK>>
+ --
+ OrderCode : nvarchar(50)
+ CustomerName : nvarchar(200)
+ PickupCode : int
+ OrderDate : datetime2
+ IssueDate : datetime2
+ PickupPointId : int <<FK>>
+ OrderStatusId : int <<FK>>
+}
+entity OrderItems {
+ * OrderItemId : int <<PK>>
+ --
+ CustomerOrderId : int <<FK>>
+ ProductId : int <<FK>>
+ Quantity : int
+ UnitPrice : decimal(12,2)
+}
+Categories ||--o{ Products
+Manufacturers ||--o{ Products
+Suppliers ||--o{ Products
+Units ||--o{ Products
+PickupPoints ||--o{ Orders
+OrderStatuses ||--o{ Orders
+Orders ||--o{ OrderItems
+Products ||--o{ OrderItems
+@enduml
